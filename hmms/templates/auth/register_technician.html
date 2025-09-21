@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-800">Create Technician Account</h2>
+            <p class="text-gray-600">Create your account to access the technician dashboard</p>
+        </div>
+
+        <form method="POST" action="">
+            {{ form.hidden_tag() }} <!-- CSRF Security Token -->
+
+            <div class="mb-4">
+                {{ form.name.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.name(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline", placeholder="Enter your full name") }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.email.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.email(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline", placeholder="Enter your technician email") }}
+            </div>
+
+            <div class="mb-4">
+                {{ form.skill_specialty.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.skill_specialty(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline", placeholder="e.g., Plumbing, Electrical") }}
+            </div>
+
+            <div class="mb-4">
+                {{ form.password.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.password(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline", placeholder="Enter your password") }}
+            </div>
+            
+            <div class="mb-6">
+                {{ form.confirm_password.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.confirm_password(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline", placeholder="Confirm your password") }}
+            </div>
+
+            <div class="flex items-center justify-between">
+                {{ form.submit(class="w-full bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline") }}
+            </div>
+        </form>
+
+        <p class="text-center text-gray-500 text-sm mt-6">
+            Already have an account?
+            <a href="{{ url_for('auth.login_technician') }}" class="font-bold text-gray-700 hover:text-gray-800">
+                Sign in here
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

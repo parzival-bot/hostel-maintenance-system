@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800">Welcome, {{ current_user.name }}!</h1>
+        <p class="text-gray-600">Here is a list of your maintenance requests.</p>
+    </div>
+    <a href="{{ url_for('student.create_complaint') }}" class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-md hover:bg-blue-600 transition-colors duration-300">
+        Submit New Request
+    </a>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow-lg">
+    <h2 class="text-xl font-semibold text-gray-700 mb-4">My Complaints</h2>
+
+    <!-- Complaint List -->
+    <div class="space-y-4">
+        {% for complaint in complaints %}
+        <div class="border rounded-lg p-4 flex justify-between items-center">
+            <div>
+                <div class="flex items-center space-x-4">
+                    <p class="font-bold text-gray-800">#{{ complaint.id }} - {{ complaint.issue_type }}</p>
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full
+                        {% if complaint.priority == 'High' %} bg-red-100 text-red-800
+                        {% elif complaint.priority == 'Medium' %} bg-yellow-100 text-yellow-800
+                        {% else %} bg-gray-100 text-gray-800
+                        {% endif %}">
+                        {{ complaint.priority }} Priority
+                    </span>
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full
+                        {% if complaint.status == 'Resolved' %} bg-green-100 text-green-800
+                        {% elif complaint.status == 'In Progress' %} bg-blue-100 text-blue-800
+                        {% elif complaint.status == 'Assigned' %} bg-purple-100 text-purple-800
+                        {% else %} bg-gray-200 text-gray-800
+                        {% endif %}">
+                        {{ complaint.status }}
+                    </span>
+                </div>
+                <p class="text-gray-600 mt-2">{{ complaint.description }}</p>
+                <p class="text-xs text-gray-500 mt-2">Logged on: {{ complaint.date_logged.strftime('%Y-%m-%d %H:%M') }}</p>
+            </div>
+            <!-- Future actions could go here -->
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <p class="text-gray-500">You have not submitted any complaints yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

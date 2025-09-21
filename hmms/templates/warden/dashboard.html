@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">Warden Management Portal</h1>
+    <p class="text-gray-600">Administrative oversight and complaint management.</p>
+</div>
+
+<!-- Main content area -->
+<div class="bg-white p-6 rounded-lg shadow-lg">
+    <h2 class="text-xl font-semibold text-gray-700 mb-4">All Complaints</h2>
+
+    <!-- Complaint Table -->
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">ID</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Student</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Room</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Issue</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Priority</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Status</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Technician</th>
+                    <th class="py-2 px-4 text-left text-sm font-semibold text-gray-700">Deadline</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                {% for complaint in complaints %}
+                <tr class="border-b">
+                    <td class="py-2 px-4">#{{ complaint.id }}</td>
+                    <td class="py-2 px-4">{{ complaint.student.name }}</td>
+                    <td class="py-2 px-4">{{ complaint.student.room_number }}</td>
+                    <td class="py-2 px-4">{{ complaint.issue_type }}</td>
+                    <td class="py-2 px-4">
+                        <span class="px-2 py-1 text-xs font-semibold rounded-full
+                        {% if complaint.priority == 'High' %} bg-red-100 text-red-800
+                        {% elif complaint.priority == 'Medium' %} bg-yellow-100 text-yellow-800
+                        {% else %} bg-gray-100 text-gray-800
+                        {% endif %}">
+                        {{ complaint.priority }}
+                        </span>
+                    </td>
+                    <td class="py-2 px-4">
+                        <span class="px-2 py-1 text-xs font-semibold rounded-full
+                        {% if complaint.status == 'Resolved' %} bg-green-100 text-green-800
+                        {% elif complaint.status == 'In Progress' %} bg-blue-100 text-blue-800
+                        {% elif complaint.status == 'Assigned' %} bg-purple-100 text-purple-800
+                        {% else %} bg-gray-200 text-gray-800
+                        {% endif %}">
+                        {{ complaint.status }}
+                        </span>
+                    </td>
+                    <td class="py-2 px-4">{{ complaint.technician.name if complaint.technician else 'Unassigned' }}</td>
+                    <td class="py-2 px-4">{{ complaint.deadline.strftime('%Y-%m-%d') if complaint.deadline else 'Not set' }}</td>
+                </tr>
+                <!-- Assignment Form Row (only for new complaints) -->
+                {% if complaint.status == 'New' or complaint.technician_id == None %}
+                <tr class="bg-yellow-50 border-b">
+                    <td colspan="8" class="p-4">
+                        <p class="font-semibold text-yellow-800 mb-2">Pending Assignment:</p>
+                        <p class="text-sm text-gray-600 mb-4">{{ complaint.description }}</p>
+                        <form method="POST" action="{{ url_for('warden.assign_technician', complaint_id=complaint.id) }}" class="flex items-end space-x-4">
+                            {{ form.hidden_tag() }}
+                            <div class="flex-grow">
+                                {{ form.technician.label(class="block text-gray-700 text-sm font-bold mb-1") }}
+                                {{ form.technician(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline") }}
+                            </div>
+                            <div>
+                                {{ form.deadline.label(class="block text-gray-700 text-sm font-bold mb-1") }}
+                                {{ form.deadline(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline") }}
+                            </div>
+                            <div>
+                                {{ form.submit(class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline") }}
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+                {% endif %}
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

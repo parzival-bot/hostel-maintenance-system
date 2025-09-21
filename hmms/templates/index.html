@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="text-4xl font-bold text-gray-800 mb-2">Hostel Maintenance Management System</h1>
+    <p class="text-lg text-gray-600 mb-12">Welcome! Please select your portal to login or register.</p>
+</div>
+
+<div class="grid md:grid-cols-3 gap-8">
+    
+    <!-- Student Portal Card -->
+    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Student Portal</h2>
+        <p class="text-gray-600 mb-6">Submit new maintenance requests and track the status of your existing ones.</p>
+        <a href="{{ url_for('auth.login_student') }}" class="w-full inline-block px-6 py-3 bg-blue-500 text-white font-semibold rounded-md hover:bg-blue-600 transition-colors duration-300">
+            Go to Student Login
+        </a>
+    </div>
+
+    <!-- Warden Portal Card -->
+    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Warden Portal</h2>
+        <p class="text-gray-600 mb-6">View all student complaints, manage assignments, and oversee technicians.</p>
+        <a href="{{ url_for('auth.login_warden') }}" class="w-full inline-block px-6 py-3 bg-green-500 text-white font-semibold rounded-md hover:bg-green-600 transition-colors duration-300">
+            Go to Warden Login
+        </a>
+    </div>
+
+    <!-- Technician Portal Card -->
+    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Technician Portal</h2>
+        <p class="text-gray-600 mb-6">View your assigned tasks, update your work status, and mark jobs as complete.</p>
+        <a href="{{ url_for('auth.login_technician') }}" class="w-full inline-block px-6 py-3 bg-gray-700 text-white font-semibold rounded-md hover:bg-gray-800 transition-colors duration-300">
+            Go to Technician Login
+        </a>
+    </div>
+
+</div>
+{% endblock %}
